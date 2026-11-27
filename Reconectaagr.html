@@ -1,0 +1,833 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Reconecta</title>
+<meta name="description" content="Reconecta: contatos oficiais, apoio à saúde e apadrinhamento profissional para brasileiros resgatados do tráfico de pessoas.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#EEF2F2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0C1A1D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='6' cy='24' r='4' fill='%230B6E78'/%3E%3Ccircle cx='26' cy='8' r='4' fill='%230B6E78'/%3E%3Cpath d='M8 20C9 12 14 9 18 8' fill='none' stroke='%230B6E78' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='12' r='2.2' fill='%23E0A526'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" data-font><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+/* Layout: início minimalista (slogan + ilustração fluida + três portas); barra com saída rápida; quatro abas principais com abas internas simples. */
+:root{
+  --paper:#EEF2F2; --surface:#FFFFFF; --ink:#10262B; --muted:#4A6166; --line:#CAD6D7;
+  --accent:#0B6E78; --accent-ink:#FFFFFF; --accent-soft:#DCEEEF; --accent-soft2:#C6E3E5;
+  --signal:#E0A526; --alert:#A8321F; --alert-ink:#FFFFFF; --ok:#1E7A4B;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C1A1D; --surface:#132529; --ink:#E6F0F0; --muted:#9DB4B7; --line:#26393D;
+    --accent:#4CC3CF; --accent-ink:#06262A; --accent-soft:#17353A; --accent-soft2:#1D464C;
+    --signal:#F0BD4A; --alert:#E2685A; --alert-ink:#2A0B07; --ok:#58C48A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C1A1D; --surface:#132529; --ink:#E6F0F0; --muted:#9DB4B7; --line:#26393D;
+  --accent:#4CC3CF; --accent-ink:#06262A; --accent-soft:#17353A; --accent-soft2:#1D464C;
+  --signal:#F0BD4A; --alert:#E2685A; --alert-ink:#2A0B07; --ok:#58C48A; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2.1rem,6.6vw,3.7rem);font-weight:800}
+h2{font-size:clamp(1.35rem,3.4vw,1.8rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-80px;z-index:50;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:6px}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
+.muted{color:var(--muted)}
+.ph a{color:var(--ink)}
+h1[tabindex="-1"]:focus,main:focus{outline:none}
+.modal{overscroll-behavior:contain}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+.h3{font-size:1.15rem;font-weight:700}
+.sec>h2.h3{font-size:1.1rem}
+@media (forced-colors:active){.chip[aria-pressed="true"],.slot[aria-pressed="true"],.tab[aria-selected="true"]{outline:3px solid Highlight;outline-offset:-3px}.progress i{background:Highlight}.btn,.exit{border:2px solid ButtonText}}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand exit" "nav nav";gap:6px 12px;padding-block:10px 0}
+.brand{grid-area:brand;display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none}
+.brand .tag{font-size:.65rem}
+.exit{grid-area:exit;background:var(--alert);color:var(--alert-ink);border:0;border-radius:6px;padding:9px 14px;font:700 .95rem var(--body);cursor:pointer;min-height:44px}
+nav{grid-area:nav;display:flex;gap:4px;overflow-x:auto;min-width:0}
+nav a{padding:10px 14px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.95rem;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+@media(min-width:820px){.bar{grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav exit";align-items:center;padding-block:8px}
+  nav a{padding:12px 14px}nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}}
+
+main{padding-block:12px 36px}
+.route{display:flex;flex-direction:column;gap:28px}
+.route>*{min-width:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:8px;border:2px solid var(--accent);
+  background:var(--accent);color:var(--accent-ink);font:700 1.02rem var(--body);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{min-height:38px;padding:6px 12px;font-size:.92rem;border-radius:6px}
+.linkbtn{background:none;border:0;padding:8px 4px;color:var(--accent);font:700 1rem var(--body);text-decoration:underline;cursor:pointer;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.95rem}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],select{font:400 1rem var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:6px;padding:10px 12px;min-height:46px;width:100%}
+input[type=text]:focus,input[type=email]:focus,select:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:700 .92rem var(--body);cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tag{display:inline-block;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;padding:3px 8px;border-radius:4px;background:var(--accent-soft);color:var(--ink)}
+.tag.ok{background:transparent;border:1px solid var(--ok);color:var(--ok)}
+.tag.ex{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
+.note{border-left:4px solid var(--signal);padding:8px 12px;background:var(--accent-soft);font-size:.95rem}
+.nodata{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.success{border:2px solid var(--ok);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px 8px 0 0;padding:11px 16px;font:700 .98rem var(--body);cursor:pointer;min-height:46px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabpanel{border:2px solid var(--ink);border-radius:0 10px 10px 10px;padding:22px;background:var(--surface);display:flex;flex-direction:column;gap:22px}
+.tabpanel[hidden]{display:none}
+
+/* início */
+.hero{position:relative;display:grid;gap:18px;align-items:center;margin-top:18px;border-radius:24px;overflow:hidden;background:var(--accent-soft)}
+.hero .txt{padding:30px 22px 8px;display:flex;flex-direction:column;gap:16px;position:relative;z-index:1}
+.hero h1 mark{background:linear-gradient(transparent 60%,var(--signal) 60% 90%,transparent 90%);color:inherit}
+.hero .lead{font-size:1.1rem;max-width:44ch;color:var(--ink)}
+.hero .art{display:block;width:100%;height:auto;max-height:340px}
+@media(min-width:820px){.hero{grid-template-columns:1.05fr 1fr;gap:0}.hero .txt{padding:48px 20px 48px 44px}.hero .art{max-height:none;height:100%;object-fit:cover}}
+.helpline{text-align:center;color:var(--muted);font-size:.95rem}
+.helpline b{font-family:var(--mono);font-weight:500;color:var(--ink);font-size:1.05rem}
+.helpline a{color:inherit;text-decoration:none}
+.drift{animation:drift 12s ease-in-out infinite alternate}
+.drift2{animation:drift 17s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+@media (prefers-reduced-motion:reduce){.drift,.drift2{animation:none}}
+
+.news{display:flex;flex-direction:column;gap:16px}
+.newshead{display:flex;flex-direction:column;gap:6px}
+.newshead p{color:var(--muted)}
+.newsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.ncard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.ncard .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ncard .nd{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.ncard h3{font-size:1.1rem}
+.ncard p{color:var(--muted);font-size:.96rem}
+.ncard a{font-weight:700;margin-top:auto}
+.tabpanel.solo{border-radius:10px}
+.statement{background:var(--accent-soft);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:10px}
+.statement p{max-width:62ch}
+.aboutgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.aboutcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.aboutcard p{color:var(--muted);font-size:.97rem}
+.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:64ch}
+
+/* páginas internas */
+.pagehead{display:flex;flex-direction:column;gap:10px;padding-top:26px;max-width:64ch}
+.pagehead p{color:var(--muted)}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec>h3{font-size:1.1rem}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.contact{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.contact b{font-family:var(--display);font-size:1.05rem}
+.contact .num{font-family:var(--mono);font-size:1.5rem;font-weight:500;line-height:1.2}
+.contact .num a{color:var(--ink);text-decoration:none}
+.contact .ph{font-family:var(--mono);font-size:1.05rem;overflow-wrap:anywhere}
+.contact span{color:var(--muted);font-size:.95rem}
+.contact a.out{font-weight:700;overflow-wrap:anywhere}
+.contact.big{border-color:var(--accent);border-width:2px}
+details.acc{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+details.acc summary{cursor:pointer;padding:14px 18px;font:700 1.08rem var(--display);list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:52px;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-family:var(--mono);font-size:1.4rem;color:var(--accent)}
+details.acc[open] summary::after{content:"–"}
+details.acc .body{padding:0 18px 18px;display:flex;flex-direction:column;gap:10px;max-width:70ch}
+details.acc .body ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.acclist{display:flex;flex-direction:column;gap:10px}
+.sources{font-size:.88rem;color:var(--muted)}
+.sources ul{margin:6px 0 0;padding-left:18px;overflow-wrap:anywhere}
+
+/* checklist simples */
+.progress{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.stage{display:flex;flex-direction:column;gap:8px}
+.stage h3{font-size:1.15rem}
+.cl{display:flex;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:1.05rem;background:var(--paper);cursor:pointer;line-height:1.3}
+.cl input{width:28px;height:28px;accent-color:var(--accent);flex:none}
+.cl span{display:flex;flex-direction:column}
+.cl small{font-weight:400;color:var(--muted);font-size:.93rem;margin-top:2px}
+.cl:has(input:checked){border-color:var(--ok);background:var(--surface)}
+.cl input:checked+span b{text-decoration:line-through;color:var(--muted)}
+.checks{display:flex;flex-direction:column;gap:8px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:400}
+.checks input{width:24px;height:24px;accent-color:var(--accent);flex:none}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.card p{color:var(--muted);font-size:.95rem}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.slot{border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:7px 12px;font:500 .88rem var(--mono);cursor:pointer;min-height:40px}
+.slot[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.filters{display:flex;flex-direction:column;gap:12px}
+.lab{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+.cvhelp{display:grid;gap:12px}
+.cvopt{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cvopt q{font-family:var(--mono);font-size:.88rem;quotes:none;display:block;overflow-wrap:anywhere}
+
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(8,18,20,.72);display:grid;place-items:center;padding:16px}
+.overlay[hidden]{display:none}
+.modal{background:var(--surface);border-radius:14px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.two>div{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.two ul{margin:0;padding-left:18px;color:var(--muted);font-size:.95rem}
+.blank{position:fixed;inset:0;z-index:100;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.blank[hidden]{display:none}
+.blank button{background:none;border:0;color:#bbb;font:12px sans-serif;text-decoration:underline;cursor:pointer}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;gap:6px}
+footer b{color:var(--ink);font-family:var(--display);font-size:1.05rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<a class="skip" href="#">Pular para o conteúdo</a>
+<div class="wrap">
+<header class="bar">
+  <a class="brand" href="#inicio" aria-label="Reconecta, página inicial">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="24" r="4" fill="var(--accent)"/><circle cx="26" cy="8" r="4" fill="var(--accent)"/><path d="M8 20C9 12 14 9 18 8" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="12" r="2.2" fill="var(--signal)"/></svg>
+    Reconecta <span class="tag ex">PROTÓTIPO</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#inicio">Início</a><a href="#contatos">Contatos oficiais</a><a href="#saude">Saúde</a><a href="#apadrinhamento">Apadrinhamento</a><a href="#ajudar">Empresas e voluntários</a><a href="#cursos">Aprenda algo novo</a><a href="#sobre">Sobre nós</a>
+  </nav>
+  <button class="exit" id="exit" type="button" title="Apaga a tela e sai do site (ou aperte Esc duas vezes)">Saída rápida</button>
+</header>
+
+<main id="main">
+
+<!-- INÍCIO -->
+<section class="route" data-route="inicio" aria-labelledby="h-inicio">
+  <div class="hero">
+    <div class="txt">
+      <h1 id="h-inicio">Ser resgatado <mark>não é ser salvo!</mark></h1>
+      <p class="lead">O resgate é o começo. A volta ao trabalho, à saúde e à liberdade a gente faz junto.</p>
+      <div class="row"><a class="btn" href="#contatos">Preciso de ajuda</a><button class="linkbtn" type="button" id="open-cad">Acesso sigiloso</button></div>
+    </div>
+    <svg class="art" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent-soft2)"/><stop offset="1" style="stop-color:var(--accent-soft)"/></linearGradient>
+        <radialGradient id="sun"><stop offset="0" style="stop-color:var(--signal);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--signal);stop-opacity:0"/></radialGradient>
+      </defs>
+      <rect width="600" height="440" fill="url(#sky)"/>
+      <circle cx="420" cy="150" r="130" fill="url(#sun)"/>
+      <circle cx="420" cy="150" r="46" style="fill:var(--signal)"/>
+      <g class="drift2"><path d="M-60 270C40 230 140 300 250 262S440 215 540 255 640 270 660 262V460H-60Z" style="fill:var(--accent);opacity:.28"/></g>
+      <g class="drift"><path d="M-60 320C60 280 160 350 280 312S470 270 570 305 650 320 660 312V460H-60Z" style="fill:var(--accent);opacity:.55"/></g>
+      <g class="drift2"><path d="M-60 372C70 340 170 396 300 366S480 330 580 358 650 372 660 366V460H-60Z" style="fill:var(--accent)"/></g>
+      <path d="M70 410C150 370 230 330 330 262S400 190 420 150" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" style="stroke:var(--paper)"/>
+    </svg>
+  </div>
+
+  <div class="news">
+    <div class="newshead"><h2>Notícias dos órgãos competentes</h2><p>O que Polícia Federal, Ministério Público Federal, Defensoria, Itamaraty e Câmara têm feito contra o tráfico de pessoas.</p></div>
+    <div class="chips" id="nf" role="group" aria-label="Filtrar notícias por órgão"></div>
+    <div class="newsgrid" id="ng"></div>
+    <div class="row"><button class="btn ghost small" type="button" id="nmore">Ver mais notícias</button><span class="mono" style="font-size:.78rem;color:var(--muted)">Notícias conferidas em 07/11/2026</span></div>
+  </div>
+
+  <p class="helpline">Ajuda agora: <b><a href="tel:188">188</a></b> apoio emocional · <b><a href="tel:100">100</a></b> direitos humanos · <b><a href="tel:192">192</a></b> emergência</p>
+</section>
+
+<!-- CONTATOS OFICIAIS -->
+<section class="route" data-route="contatos" aria-labelledby="h-contatos" hidden>
+  <div class="pagehead">
+    <span class="eyebrow">Contatos oficiais</span>
+    <h1 id="h-contatos">Ajuda contra o tráfico de pessoas</h1>
+    <p>Os serviços públicos abaixo são gratuitos. Alguns aceitam denúncia sem identificação.</p>
+  </div>
+  <div>
+    <div class="tabs" role="tablist" aria-label="Contatos oficiais">
+      <button class="tab" role="tab" data-group="contatos" data-panel="c-traf" aria-controls="c-traf" aria-selected="true">Tráfico de pessoas</button>
+      <button class="tab" role="tab" data-group="contatos" data-panel="c-uf" aria-controls="c-uf" aria-selected="false">Por estado</button>
+      <button class="tab" role="tab" data-group="contatos" data-panel="c-cl" aria-controls="c-cl" aria-selected="false">Primeiros passos</button>
+      <button class="tab" role="tab" data-group="contatos" data-panel="c-info" aria-controls="c-info" aria-selected="false">Direitos</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="c-traf" data-group="contatos">
+      <div class="sec"><h2 class="h3">Ligue ou escreva agora</h2>
+        <div class="cgrid">
+          <div class="contact big"><b>Disque 100</b><span class="num"><a href="tel:100">100</a></span><span>Direitos humanos. Recebe casos de tráfico de pessoas. Gratuito, 24 horas, pode ser anônimo.</span></div>
+          <div class="contact big"><b>Ligue 180</b><span class="num"><a href="tel:180">180</a></span><span>Também recebe e encaminha casos ligados ao tráfico. Gratuito, 24 horas.</span></div>
+          <div class="contact"><b>Comunica PF</b><span>Denúncia online à Polícia Federal, para tráfico internacional de pessoas. Pode ser anônima, mas com identificação a análise costuma ser mais rápida.</span><a class="out" href="https://www.gov.br/pf/pt-br/canais_atendimento/comunicacao-de-crimes" target="_blank" rel="noopener noreferrer">Abrir o canal da PF</a></div>
+          <div class="contact"><b>MPF Serviços</b><span>Denúncia online ao Ministério Público Federal.</span><a class="out" href="https://www.mpf.mp.br/servicos/mpf-servicos" target="_blank" rel="noopener noreferrer">Abrir o MPF Serviços</a></div>
+        </div>
+      </div>
+
+      <div class="sec"><h2 class="h3">Para ter orientação e proteção</h2>
+        <div class="cgrid">
+          <div class="contact"><b>Defensoria Pública da União</b><span>Advogado gratuito, orientação sobre direitos e acesso a serviços públicos.</span><a class="out" href="https://www.dpu.def.br/fale-conosco" target="_blank" rel="noopener noreferrer">dpu.def.br/fale-conosco</a></div>
+          <div class="contact"><b>Coordenação de Enfrentamento ao Tráfico de Pessoas</b><span>Ministério da Justiça e Segurança Pública.</span><span class="ph"><a href="tel:+556120259663">(61) 2025-9663</a><br><a href="tel:+556120253992">(61) 2025-3992</a></span></div>
+          <div class="contact"><b>Embaixada ou consulado</b><span>Se você ainda está no exterior. O Brasil tem representação em Bangcoc (Tailândia), Phnom Penh (Camboja) e Yangon (Mianmar). Fora do horário, use o Plantão Consular, cujo número fica no site de cada embaixada.</span></div>
+          <div class="contact"><b>Se você foi ameaçado</b><span>Conte ao núcleo do seu estado, à Defensoria ou à Polícia Federal. Eles avaliam o encaminhamento ao Provita, programa de proteção a pessoas ameaçadas.</span></div>
+        </div>
+      </div>
+
+      <div class="sec"><h2 class="h3">Ao chegar ao Brasil</h2>
+        <p class="muted">Procure o Posto de Atendimento Humanizado ao Migrante no aeroporto. Lá há atendimento de saúde, abrigo, alimentação e ajuda para chegar à sua cidade.</p>
+        <div class="cgrid">
+          <div class="contact"><b>Guarulhos (SP)</b><span class="ph"><a href="tel:+551124452838">(11) 2445-2838</a></span></div>
+          <div class="contact"><b>Galeão (RJ)</b><span class="ph"><a href="tel:+552133676070">(21) 3367-6070</a></span></div>
+          <div class="contact"><b>Manaus (AM)</b><span class="ph"><a href="tel:+5592981487868">(92) 98148-7868</a></span></div>
+          <div class="contact"><b>Fortaleza (CE)</b><span class="ph"><a href="tel:+5585989578280">(85) 98957-8280</a></span></div>
+        </div>
+      </div>
+
+      <div class="sec"><h2 class="h3">Organizações que apoiam sobreviventes</h2>
+        <div class="cgrid">
+          <div class="contact"><b>Projeto Resgate</b><span>Atuação nacional, sede em Goiânia (GO).</span><span class="ph"><a href="tel:+5562998353700">(62) 99835-3700</a></span><a class="out" href="https://www.projetoresgatebrasil.org.br" target="_blank" rel="noopener noreferrer">projetoresgatebrasil.org.br</a></div>
+          <div class="contact"><b>ASBRAD</b><span>Atuação nacional.</span><span class="ph"><a href="tel:+551149651617">(11) 4965-1617</a></span><a class="out" href="https://www.asbrad.org.br" target="_blank" rel="noopener noreferrer">asbrad.org.br</a></div>
+          <div class="contact"><b>Restaurando a Cidadania (Cáritas RJ)</b><span>Rio de Janeiro (RJ).</span><span class="ph"><a href="tel:+5521999554760">(21) 99955-4760</a></span><a class="out" href="https://www.projetoacaointegrada.org" target="_blank" rel="noopener noreferrer">projetoacaointegrada.org</a></div>
+          <div class="contact"><b>CAMI, apoio ao migrante</b><span>São Paulo (SP).</span><span class="ph"><a href="tel:+551133330847">(11) 3333-0847</a></span><a class="out" href="https://www.cami.org.br" target="_blank" rel="noopener noreferrer">cami.org.br</a></div>
+        </div>
+      </div>
+      <p class="note">Telefones conferidos no Guia de serviços do Ministério da Justiça (março de 2025) e no folheto de orientação para quem retornou ao Brasil. Números mudam: confirme ao ligar.</p>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="c-uf" data-group="contatos" hidden>
+      <label class="f" for="uf">Em que estado você está agora?<select id="uf"></select></label>
+      <div id="dirout"></div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="c-cl" data-group="contatos" hidden>
+      <div>
+        <div class="row" style="justify-content:space-between"><h2>Um passo de cada vez</h2><span class="mono" id="cltext" aria-live="polite"></span></div>
+        <div class="progress" aria-hidden="true" style="margin-top:10px"><i id="clbar"></i></div>
+      </div>
+      <div id="clbox" style="display:flex;flex-direction:column;gap:22px"></div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="c-info" data-group="contatos" hidden>
+      <div class="acclist">
+        <details class="acc" open><summary>O que a lei garante</summary><div class="body">
+          <p>Quem é vítima de tráfico de pessoas tem direito a ajuda jurídica, social, de trabalho e emprego e de saúde, além de acolhimento e abrigo provisório. A saúde inclui cuidado físico e psicológico (Lei 13.344/2016).</p>
+          <p>Para pedir, procure o núcleo do seu estado, a Defensoria Pública ou o CREAS da sua cidade.</p>
+        </div></details>
+        <details class="acc"><summary>Tenho medo de ser punido pelos golpes</summary><div class="body">
+          <p>Esse medo é muito comum. Muita gente foi obrigada, sob ameaça ou fraude, a aplicar golpes. Cada caso é analisado, e a coação pesa.</p>
+          <ul><li>Procure a Defensoria Pública. O advogado é gratuito. Peça que acompanhe você em qualquer depoimento.</li>
+          <li>Guarde mensagens, contratos e prints. Não apague nada.</li>
+          <li>Não fale nem pague a quem aliciou você.</li></ul>
+          <p class="note">Este site não substitui um advogado.</p>
+        </div></details>
+        <details class="acc"><summary>Documentos e dívidas</summary><div class="body">
+          <ul><li>Documento retido ou perdido no exterior: conte ao núcleo do estado ou à Defensoria da União.</li>
+          <li>Identidade: segunda via no órgão do seu estado. CPF: Receita Federal. Passaporte: Polícia Federal.</li>
+          <li>Dívidas: veja o que existe em seu nome no Registrato e na Serasa, de graça. Leve a lista à Defensoria.</li>
+          <li>Benefícios: peça ao CRAS a inclusão no Cadastro Único.</li></ul>
+          <p class="note">Quem pede Pix adiantado para "liberar" uma negociação de dívida é golpista. O Desenrola Brasil 3.0 (MP 1.393/2026) ainda depende do Congresso e de regras. Acompanhe só pelos canais oficiais.</p>
+        </div></details>
+      </div>
+      <div class="sources">Fontes:
+        <ul>
+          <li><a href="https://www.gov.br/mj/pt-br/assuntos/sua-protecao/trafico-de-pessoas/brazil-directory-translated-01-04-25.pdf" target="_blank" rel="noopener noreferrer">Guia de serviços para sobreviventes de tráfico que retornam ao Brasil (MJSP, 2025)</a></li>
+          <li><a href="https://www.gov.br/mj/pt-br/assuntos/sua-protecao/trafico-de-pessoas/publicacoes-1/FolhetoOrientaesparaquemretornouaoBrasil.pdf" target="_blank" rel="noopener noreferrer">Orientações para quem retornou ao Brasil (MJSP)</a></li>
+          <li><a href="https://planalto.gov.br/ccivil_03/_Ato2015-2018/2016/Lei/L13344.htm" target="_blank" rel="noopener noreferrer">Lei 13.344/2016</a></li>
+          <li><a href="https://www.legjur.com/legislacao/htm/mpv_00013932026" target="_blank" rel="noopener noreferrer">Medida Provisória 1.393/2026</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAÚDE -->
+<section class="route" data-route="saude" aria-labelledby="h-saude" hidden>
+  <div class="pagehead">
+    <span class="eyebrow">Saúde · profissionais voluntários</span>
+    <h1 id="h-saude">Acompanhamento gratuito, com quem entende de trauma</h1>
+    <p>Escolha o tipo de apoio e um horário. Você usa apelido e decide se aparece em vídeo.</p>
+  </div>
+  <div>
+    <div class="tabpanel solo" id="s-buscar">
+      <p class="note">Em crise agora? Ligue 188 (24 h) ou 192 (SAMU). Esta agenda é para acompanhamento contínuo.</p>
+      <div class="filters">
+        <div><div class="lab">Tipo de apoio</div><div class="chips" id="s-tipos" role="group" aria-label="Filtrar por tipo"></div></div>
+        <div><div class="lab">Como prefere conversar</div><div class="chips" id="s-modo" role="group" aria-label="Formato da conversa">
+          <button class="chip" type="button" aria-pressed="true">Só áudio</button><button class="chip" type="button" aria-pressed="false">Texto (chat)</button><button class="chip" type="button" aria-pressed="false">Vídeo</button></div></div>
+      </div>
+      <div class="success" id="s-ok" hidden role="status"></div>
+      <div class="cards" id="s-cards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- APADRINHAMENTO -->
+<section class="route" data-route="apadrinhamento" aria-labelledby="h-ap" hidden>
+  <div class="pagehead">
+    <span class="eyebrow">Apadrinhamento com empresas</span>
+    <h1 id="h-ap">Alguém da área ao seu lado na volta ao trabalho</h1>
+    <p>Padrinhos de TI e RH, empresas parceiras e vagas protegidas. Seu currículo só aparece sem nome e sem cidade.</p>
+  </div>
+  <div>
+    <div class="tabs" role="tablist" aria-label="Apadrinhamento">
+      <button class="tab" role="tab" data-group="apadrinhamento" data-panel="a-pad" aria-controls="a-pad" aria-selected="true">Padrinhos</button>
+      <button class="tab" role="tab" data-group="apadrinhamento" data-panel="a-emp" aria-controls="a-emp" aria-selected="false">Empresas parceiras</button>
+      <button class="tab" role="tab" data-group="apadrinhamento" data-panel="a-vag" aria-controls="a-vag" aria-selected="false">Vagas protegidas</button>
+      <button class="tab" role="tab" data-group="apadrinhamento" data-panel="a-cv" aria-controls="a-cv" aria-selected="false">Currículo</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="a-pad" data-group="apadrinhamento">
+      <p style="color:var(--muted);max-width:62ch">O padrinho é um profissional voluntário que ajuda a refazer o currículo, treinar entrevistas, atualizar o conhecimento técnico e retomar a rotina.</p>
+      <div class="chips" id="a-modo" role="group" aria-label="Formato da conversa">
+        <button class="chip" type="button" aria-pressed="true">Só áudio</button><button class="chip" type="button" aria-pressed="false">Texto (chat)</button><button class="chip" type="button" aria-pressed="false">Vídeo</button></div>
+      <div class="success" id="a-ok" hidden role="status"></div>
+      <div class="cards" id="a-cards"></div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="a-emp" data-group="apadrinhamento" hidden>
+      <p style="color:var(--muted);max-width:62ch">Empresas verificadas que se comprometem a não discriminar o histórico do candidato. Cada uma oferece um tipo de apoio.</p>
+      <div class="cards" id="a-emps"></div>
+      <p class="note">Quer oferecer apadrinhamento ou vagas? Veja a aba <a href="#ajudar">Empresas e voluntários</a>.</p>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="a-vag" data-group="apadrinhamento" hidden>
+      <div class="fgrid">
+        <div><div class="lab">Área</div><div class="chips" id="fa" role="group" aria-label="Filtrar por área"></div></div>
+        <label class="f" for="fm">Modalidade<select id="fm"><option value="">Todas</option><option>Remoto</option><option>Híbrido</option></select></label>
+      </div>
+      <div class="cards" id="jobs"></div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="a-cv" data-group="apadrinhamento" hidden>
+      <div><h2>Como contar o intervalo no currículo</h2><p style="color:var(--muted);margin-top:6px;max-width:62ch">Você decide quanto dizer. Não precisa contar o que aconteceu. Não invente um emprego para o período, porque isso pode causar problema numa checagem.</p></div>
+      <div class="cvhelp" id="cv"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPRESAS E VOLUNTÁRIOS -->
+<section class="route" data-route="ajudar" aria-labelledby="h-ajudar" hidden>
+  <div class="pagehead">
+    <span class="eyebrow">Empresas e voluntários</span>
+    <h1 id="h-ajudar">Quer ajudar? Escolha como.</h1>
+    <p>Quem volta de um scam center precisa de gente da área ao lado. Escolha o seu perfil.</p>
+  </div>
+  <div>
+    <div class="tabs" role="tablist" aria-label="Como ajudar">
+      <button class="tab" role="tab" data-group="ajudar" data-panel="aj-emp" aria-controls="aj-emp" aria-selected="true">Sou empresa</button>
+      <button class="tab" role="tab" data-group="ajudar" data-panel="aj-vol" aria-controls="aj-vol" aria-selected="false">Sou voluntário(a)</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="aj-emp" data-group="ajudar">
+      <div><h2>Sua empresa pode abrir uma porta</h2><p style="color:var(--muted);margin-top:6px;max-width:62ch">Profissionais de tecnologia resgatados têm experiência e vontade de voltar. Falta quem aceite o histórico deles sem preconceito.</p></div>
+      <div class="cards">
+        <div class="card"><h3>Vagas protegidas</h3><p>Vagas remotas ou híbridas. A empresa vê o candidato sem nome e sem cidade.</p></div>
+        <div class="card"><h3>Padrinhos voluntários</h3><p>Colaboradores de TI ou RH que conversam com um sobrevivente a cada quinze dias.</p></div>
+        <div class="card"><h3>Treino de entrevista</h3><p>Simulações de entrevista com gestores da empresa.</p></div>
+        <div class="card"><h3>Cursos de atualização</h3><p>Bolsas ou licenças para quem ficou um tempo longe da área.</p></div>
+      </div>
+      <div><h3 style="margin-bottom:8px">O que pedimos da empresa parceira</h3>
+        <ul class="plain"><li>Não discriminar o histórico do candidato.</li><li>Não pedir nome nem cidade antes de o candidato aceitar uma conversa.</li><li>Passar por uma verificação antes de ver qualquer perfil.</li></ul></div>
+      <form id="ae-form" novalidate>
+        <div class="formgrid">
+          <label class="f" for="ae-nome">Empresa<input type="text" id="ae-nome" autocomplete="off" required></label>
+          <label class="f" for="ae-cnpj">CNPJ<small>Usado só na verificação.</small><input type="text" id="ae-cnpj" autocomplete="off" required></label>
+          <label class="f" for="ae-contato">Pessoa de contato<input type="text" id="ae-contato" autocomplete="off" required></label>
+          <label class="f" for="ae-email">E-mail corporativo<input type="email" id="ae-email" autocomplete="off" required></label>
+          <label class="f" for="ae-tipo">Como a empresa quer ajudar
+            <select id="ae-tipo"><option>Padrinhos voluntários</option><option>Vagas remotas ou híbridas</option><option>Treino de entrevista</option><option>Cursos de atualização pagos</option></select></label>
+        </div>
+        <div class="row" style="margin-top:16px"><button class="btn" type="submit">Enviar interesse</button></div>
+      </form>
+      <div class="success" id="ae-ok" hidden role="status"><b>Interesse registrado (simulação).</b><p>No site real, a empresa passa por uma verificação antes de ver qualquer perfil. O protótipo não guardou nada.</p></div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="aj-vol" data-group="ajudar" hidden>
+      <div><h2>Algumas horas por mês mudam um recomeço</h2><p style="color:var(--muted);margin-top:6px;max-width:62ch">Profissionais de saúde, padrinhos de carreira e advogados podem oferecer o tempo que tiverem. No site real, o registro profissional é conferido antes de qualquer contato com um sobrevivente.</p></div>
+      <form id="av-form" novalidate>
+        <div class="formgrid">
+          <label class="f" for="av-nome">Seu nome<input type="text" id="av-nome" autocomplete="off" required></label>
+          <label class="f" for="av-tipo">Como quer ajudar
+            <select id="av-tipo"><option>Profissional de saúde (psicologia, psiquiatria, serviço social)</option><option>Padrinho ou madrinha de carreira (TI ou RH)</option><option>Advogado(a) voluntário(a)</option></select></label>
+          <label class="f" for="av-reg">Registro profissional<small>Ex.: CRP, CRM, CRESS ou OAB. Pode deixar em branco se for padrinho.</small><input type="text" id="av-reg" autocomplete="off"></label>
+          <label class="f" for="av-h">Horas por mês<select id="av-h"><option>2 a 4 horas</option><option>5 a 8 horas</option><option>Mais de 8 horas</option></select></label>
+        </div>
+        <div class="row" style="margin-top:16px"><button class="btn" type="submit">Quero ser voluntário(a)</button></div>
+      </form>
+      <div class="success" id="av-ok" hidden role="status"><b>Cadastro recebido (simulação).</b><p>No site real, nossa equipe confere o seu registro e entra em contato. O protótipo não guardou nada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section class="route" data-route="cursos" aria-labelledby="h-cursos" hidden>
+  <div class="pagehead">
+    <span class="eyebrow">Cursos · atualizar habilidades</span>
+    <h1 id="h-cursos">Volte ao mercado com habilidades novas</h1>
+    <p>Cursos gratuitos, ou com parte gratuita, para estudar no seu ritmo, pelo celular ou pelo computador. Escolha a sua área.</p>
+  </div>
+  <div class="tabpanel solo">
+    <div><div class="lab">Área</div><div class="chips" id="cf" role="group" aria-label="Filtrar cursos por área"></div></div>
+    <div class="cards" id="cursos"></div>
+    <p class="note">Gratuidade, idioma e certificado mudam com o tempo: confira no site de cada curso antes de começar. Você não precisa fazer tudo. Um curso curto concluído já conta no currículo, e o seu padrinho pode ajudar a escolher. Veja a aba <a href="#apadrinhamento">Apadrinhamento</a>.</p>
+  </div>
+</section>
+
+<!-- SOBRE NÓS -->
+<section class="route" data-route="sobre" aria-labelledby="h-sobre" hidden>
+  <div class="pagehead">
+    <span class="eyebrow">Sobre nós</span>
+    <h1 id="h-sobre">Do resgate à autonomia</h1>
+  </div>
+  <div class="statement">
+    <h2>Ser resgatado não é ser salvo!</h2>
+    <p>Brasileiros da área de tecnologia atraídos por falsas ofertas de emprego e forçados a trabalhar em centros de golpes no exterior voltam ao país com a saúde abalada, dívidas e medo de preconceito. O Estado e as organizações acolhem na emergência, mas os serviços ficam espalhados e falta uma ponte até o trabalho qualificado. O Reconecta quer ser essa ponte.</p>
+  </div>
+
+  <div class="sec"><h2>O que fazemos</h2>
+    <div class="aboutgrid">
+      <div class="aboutcard"><h3>Contatos oficiais</h3><p>Reunimos em um lugar os serviços públicos e as organizações de combate ao tráfico de pessoas, e um passo a passo simples para os primeiros dias.</p></div>
+      <div class="aboutcard"><h3>Saúde</h3><p>Conectamos a profissionais voluntários de psicologia, psiquiatria e serviço social, e a grupos de apoio entre sobreviventes.</p></div>
+      <div class="aboutcard"><h3>Apadrinhamento</h3><p>Ligamos cada pessoa a um padrinho de TI ou RH e a empresas que aceitam o histórico dela, com vagas em que o perfil não mostra nome nem cidade.</p></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>Como cuidamos da sua segurança</h2>
+    <div class="aboutgrid">
+      <div class="aboutcard"><h3>Apelido, não nome</h3><p>Você entra com um apelido. Nome e documentos só se você decidir compartilhar.</p></div>
+      <div class="aboutcard"><h3>Sem perguntas sobre o trauma</h3><p>Os cadastros pedem só o que serve para ajudar. Você não repete a sua história.</p></div>
+      <div class="aboutcard"><h3>Empresas verificadas</h3><p>Só parceiras conferidas veem perfis, e sem dados que identifiquem a pessoa.</p></div>
+      <div class="aboutcard"><h3>Saída rápida</h3><p>O botão vermelho limpa a tela na hora. No site real, ele também leva a um endereço neutro.</p></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>Como o projeto avança</h2>
+    <div class="aboutgrid">
+      <div class="aboutcard"><span class="eyebrow">Fase 1 · Validação</span><p>Protótipo navegável com os contatos públicos que já existem, testado com assistentes sociais e profissionais de RH.</p></div>
+      <div class="aboutcard"><span class="eyebrow">Fase 2 · Parcerias</span><p>Convênios com clínicas-escola de psicologia, empresas de tecnologia com programas de responsabilidade social e voluntários.</p></div>
+      <div class="aboutcard"><span class="eyebrow">Fase 3 · Integração pública</span><p>Articulação com os núcleos de combate ao tráfico e os postos de atendimento nos aeroportos, para indicar o site logo na chegada.</p></div>
+    </div>
+  </div>
+
+  <p class="note">O Reconecta não é um órgão público e não substitui os serviços oficiais, a Defensoria ou o atendimento de saúde. Ele ajuda você a chegar até eles.</p>
+</section>
+
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+</main>
+<footer><b>Ser resgatado não é ser salvo!</b><p>Protótipo para validação: perfis, empresas, vagas e horários são fictícios, e nada do que você digita é enviado ou guardado. Nome de trabalho: Reconecta.</p><p>Este site não substitui orientação jurídica, médica ou psicológica.</p></footer>
+</div>
+
+<!-- Modal: acesso sigiloso -->
+<div class="overlay" id="ov-cad" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cad-t">
+    <h2 id="cad-t">Acesso sigiloso</h2>
+    <div class="nodata"><b>Não vamos perguntar o que aconteceu com você.</b></div>
+    <form id="cadform" novalidate>
+      <div class="formgrid">
+        <label class="f" for="apelido">Apelido<small>Pode ser inventado. Não use seu nome verdadeiro.</small><input type="text" id="apelido" autocomplete="off" maxlength="30" required></label>
+        <label class="f" for="cuf">Estado onde você mora agora<select id="cuf"></select></label>
+        <label class="f" for="areaa">Sua área na tecnologia
+          <select id="areaa"><option>Desenvolvimento / TI</option><option>Suporte técnico</option><option>Marketing digital</option><option>Atendimento ao cliente</option><option>Segurança da informação</option></select></label>
+      </div>
+      <fieldset style="margin-top:16px"><legend>O que você quer?</legend>
+        <div class="checks"><label><input type="checkbox" checked> Conversar com um profissional de saúde</label><label><input type="checkbox" checked> Ter um padrinho</label><label><input type="checkbox"> Ver vagas</label></div>
+      </fieldset>
+      <div class="row" style="margin-top:18px"><button class="btn" type="submit">Criar acesso</button><button class="btn ghost" type="button" data-close>Fechar</button></div>
+    </form>
+    <div class="success" id="cadok" hidden role="status"><b>Acesso criado (simulação).</b><p>Seu código é <span class="mono" id="codigo"></span>. Anote em um lugar seguro. Este protótipo não salvou nada.</p><div class="row"><button class="btn small ghost" type="button" data-close>Fechar</button></div></div>
+  </div>
+</div>
+
+<!-- Modal: perfil protegido -->
+<div class="overlay" id="ov" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Perfil protegido</h2>
+    <p id="mjob" style="color:var(--muted)"></p>
+    <div class="two">
+      <div><b>A empresa vê</b><ul><li>Candidato <span class="mono">A-318</span></li><li>Área, anos de experiência e habilidades</li><li>Modalidade que você aceita</li></ul></div>
+      <div><b>Fica oculto</b><ul><li>Nome e foto</li><li>Cidade e estado</li><li>Contatos</li></ul></div>
+    </div>
+    <p class="note">Seu nome só aparece se você aceitar uma conversa. Você pode retirar o pedido quando quiser.</p>
+    <div class="row"><button class="btn" id="send" type="button">Enviar perfil protegido</button><button class="btn ghost" id="cancel" type="button">Voltar</button></div>
+    <p id="sent" role="status" style="color:var(--ok);font-weight:700" hidden>Simulação concluída. Nada foi enviado.</p>
+  </div>
+</div>
+
+<div class="blank" id="blank" hidden><button id="back" type="button">voltar ao protótipo</button></div>
+
+<script>
+(function(){
+var ROUTES=['inicio','contatos','saude','apadrinhamento','ajudar','cursos','sobre'];
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+function show(h){
+  h=typeof h==='string'?h:location.hash.replace('#',''); if(ROUTES.indexOf(h)<0)h='inicio';
+  $$('.route').forEach(function(s){s.hidden=s.dataset.route!==h});
+  $$('nav a').forEach(function(a){a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+  var t=$('h1',$('.route[data-route="'+h+'"]'));
+  document.title=t.textContent+' · Reconecta';
+  if(first)first=false;else{t.tabIndex=-1;t.focus({preventScroll:true})}
+}
+var first=true;
+window.addEventListener('hashchange',function(){show()});window.addEventListener('popstate',function(){show()}); show();
+
+function setSub(group,panel){
+  $$('.tab[data-group="'+group+'"]').forEach(function(b){var on=b.dataset.panel===panel;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  $$('.tabpanel[data-group="'+group+'"]').forEach(function(p){p.hidden=p.id!==panel});
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.tab[data-group]'); if(t)setSub(t.dataset.group,t.dataset.panel);
+  var a=e.target.closest('a[href^="#"]');
+  if(a){var r=a.getAttribute('href').slice(1);
+    if(ROUTES.indexOf(r)>=0){e.preventDefault();try{history.pushState(null,'','#'+r)}catch(x){}show(r)}}
+  if(e.target.closest('[data-close]'))closeCad();
+});
+
+/* saída rápida */
+var blank=$('#blank');
+function quickExit(){
+  $$('form').forEach(function(f){f.reset()});$('#uf').value='';$('#dirout').innerHTML='';document.title='Nova guia';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  $('#ov').hidden=true; $('#ov-cad').hidden=true; blank.hidden=false;
+  try{window.top.location.replace('https://www.google.com.br')}catch(e){}
+}
+$('#exit').addEventListener('click',quickExit);
+$('#back').addEventListener('click',function(){blank.hidden=true;show()});
+var lastEsc=0;
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){var n=Date.now(); if(n-lastEsc<700)quickExit(); lastEsc=n; closeModal();closeCad();}
+});
+
+/* estados: núcleos de enfrentamento ao tráfico de pessoas (MJSP, guia de março/2025) */
+var UFS=[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
+var NETP={
+ DF:['(61) 2244-1232','getpam@sejus.df.gov.br','Segunda a sexta, 8h às 18h'],
+ GO:['(62) 3201-8018','netpgo.seds@goias.gov.br'],
+ RJ:['(21) 2110-4519','netp@sedsdh.rj.gov.br'],
+ SP:['(11) 3241-4291 · (11) 3291-2600','netpsp@justica.sp.gov.br'],
+ AC:['(68) 3215-2310 · (68) 3227-9047','gabinete.seasdhm@ac.gov.br'],
+ AP:['(96) 3225-8573 · (96) 3225-8551','gabsejusp@sejusp.ap.gov.br'],
+ AM:['(92) 3225-8573 · (92) 98215-8336','gmrtpe@sejusc.am.gov.br'],
+ BA:['(71) 3266-0131',''],
+ CE:['(85) 98439-3462 · (85) 98644-9482','programamigrante@direitoshumanos.ce.gov.br'],
+ MA:['(98) 3256-5300 · (98) 99225-9768',''],
+ MT:['(65) 3613-5500','netrap@sesp.mt.gov.br'],
+ MS:['(67) 3313-5815 · (67) 99265-7323','nudedh@defensoria.ms.def.br'],
+ MG:['(31) 3916-7315','migracao@social.mg.gov.br'],
+ PA:['(91) 3198-3915 · (91) 3198-3913','ctetp@seju.pa.gov.br'],
+ PR:['(41) 3210-2778 · (41) 98827-7190','nucleoetp@seju.pr.gov.br'],
+ PB:['(83) 3133-4054 · (83) 99142-5561',''],
+ PE:['(81) 3182-7625','gabinete_sjdh@sjdh.pe.gov.br'],
+ RS:['(51) 3288-1975','netp-rs@ssp.rs.gov.br']
+};
+var AERO={SP:'Aeroporto de Guarulhos: (11) 2445-2838',RJ:'Aeroporto do Galeão: (21) 3367-6070',AM:'Aeroporto de Manaus: (92) 98148-7868',CE:'Aeroporto de Fortaleza: (85) 98957-8280'};
+function fillUF(sel,prompt){sel.innerHTML=(prompt?'<option value="">Escolha o estado</option>':'')+UFS.map(function(u){return '<option value="'+u[0]+'">'+u[1]+' ('+u[0]+')</option>'}).join('')}
+fillUF($('#uf'),true); fillUF($('#cuf'),false);
+function tel(t){return t.replace(/\(\d{2}\) \d{4,5}-\d{4}/g,function(m){return '<a href="tel:+55'+m.replace(/\D/g,'')+'">'+m+'</a>'})}
+function mail(e){return '<a href="mailto:'+e+'">'+e+'</a>'}
+function dirHtml(uf){
+  var nome=UFS.filter(function(u){return u[0]===uf})[0][1],n=NETP[uf],h='';
+  if(n){h+='<div class="contact big"><b>Núcleo de combate ao tráfico de pessoas, '+nome+'</b><span class="ph">'+tel(n[0])+'</span>'+(n[1]?'<span class="ph">'+mail(n[1])+'</span>':'')+(n[2]?'<span>'+n[2]+'</span>':'')+'</div>'}
+  else{h+='<div class="contact big"><b>'+nome+'</b><span>Este estado não aparece na lista de núcleos do guia do Ministério da Justiça de 2025. Procure a Defensoria Pública da União e o CREAS da sua cidade, que encaminham o seu caso.</span></div>'}
+  if(AERO[uf])h+='<div class="contact"><b>Posto de atendimento no aeroporto</b><span class="ph">'+tel(AERO[uf])+'</span></div>';
+  h+='<div class="contact"><b>Defensoria Pública da União</b><span>Advogado gratuito e orientação.</span><a class="out" href="https://www.dpu.def.br/fale-conosco" target="_blank" rel="noopener noreferrer">dpu.def.br/fale-conosco</a></div>';
+  h+='<div class="contact"><b>CRAS e CREAS</b><span>Assistência social da prefeitura: cadastro para benefícios, abrigo e acompanhamento. Procure na prefeitura da sua cidade.</span></div>';
+  h+='<div class="contact"><b>CAPS</b><span>Saúde mental pelo SUS, de porta aberta. Você pode ir direto, sem encaminhamento.</span></div>';
+  return '<div class="cgrid">'+h+'</div><p class="note" style="margin-top:14px">Confirme o telefone ao ligar. Lista do Ministério da Justiça, março de 2025.</p>';
+}
+$('#uf').addEventListener('change',function(e){$('#dirout').innerHTML=e.target.value?dirHtml(e.target.value):'<p class="muted">Escolha um estado para ver os contatos.</p>';markExt($('#dirout'))});
+$('#dirout').innerHTML='<p class="muted">Escolha um estado para ver os contatos.</p>';
+
+/* notícias */
+var NEWS=[
+ {d:'28/08/2026',o:'DPU',t:'DPU acompanha 23 brasileiros que podem ser vítimas de tráfico em Madagascar',s:'A Defensoria da União recebeu a denúncia, acionou o Itamaraty para pedir assistência consular e prepara os pedidos de repatriação, caso a caso.',f:'Correio 24 Horas',u:'https://www.correio24horas.com.br/minha-bahia/dpu-aciona-itamaraty-para-ajudar-23-brasileiros-vitimas-de-trafico-humano-em-madagascar-0826'},
+ {d:'28/07/2026',o:'MPF',t:'MPF denunciou 216 pessoas por tráfico e contrabando de migrantes desde 2025',s:'Setenta e nove respondem por tráfico internacional de pessoas, em casos com 299 vítimas. O Camboja aparece como o principal destino de brasileiros traficados.',f:'MPF',u:'https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr/noticias/mpf-denunciou-216-pessoas-por-trafico-humano-e-contrabando-de-migrantes-entre-2025-e-2026'},
+ {d:'14/07/2026',o:'Polícia Federal',t:'PF cumpre mandado em São José dos Campos em caso de brasileiros levados a golpes no Camboja',s:'A investigação começou com um aviso do Itamaraty sobre a volta de vítimas que tiveram os passaportes retidos. Um dos investigados está foragido e na lista vermelha da Interpol.',f:'Polícia Federal',u:'https://www.gov.br/pf/pt-br/assuntos/noticias/2026/07/pf-combate-trafico-internacional-de-brasileiros-para-centros-de-golpes-no-sudeste-asiatico'},
+ {d:'10/06/2026',o:'Câmara dos Deputados',t:'Audiência na Câmara mostra que o tráfico agora alimenta centros de golpes digitais',s:'Itamaraty, Ministério da Justiça e PF contaram que jovens com habilidades em informática são atraídos com promessa de ganhos e depois vigiados por aplicativos de localização.',f:'Agência Câmara',u:'https://www.camara.leg.br/noticias/1280481-especialistas-alertam-para-trafico-de-pessoas-voltado-a-centros-de-golpes-digitais-na-asia/'},
+ {d:'26/05/2026',o:'MPF',t:'Aliciador de brasileiros para complexo de golpes tem pena aumentada para 23 anos',s:'O STJ atendeu recurso do MPF e fixou a pena em 23 anos e 10 meses. A decisão é definitiva.',f:'MPF',u:'https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr/noticias/brasileiro-e-condenado-a-23-anos-de-prisao-por-trafico-e-exploracao-de-pessoas-no-sudeste-asiatico'},
+ {d:'25/02/2026',o:'Itamaraty',t:'Itamaraty alerta para falsas ofertas de emprego na Tailândia, Camboja e Mianmar',s:'O alerta consular avisa que vagas aparentemente boas na região podem esconder tráfico de pessoas.',f:'SBT News',u:'https://sbtnews.sbt.com.br/noticia/brasil/itamaraty-alerta-para-falsas-ofertas-de-emprego-que-mascaram-trafico-de-brasileiros-na-asia'}
+];
+var NORGS=['','Polícia Federal','MPF','Itamaraty','DPU','Câmara dos Deputados'],nOrg='',nAll=false;
+$('#nf').innerHTML=NORGS.map(function(o){return '<button class="chip" type="button" data-o="'+o+'" aria-pressed="'+(o===''?'true':'false')+'">'+(o||'Todos')+'</button>'}).join('');
+function renderNews(){
+  var list=NEWS.filter(function(n){return !nOrg||n.o===nOrg}),vis=nAll?list:list.slice(0,3);
+  $('#ng').innerHTML=vis.length?vis.map(function(n){
+    return '<article class="ncard"><div class="meta"><span class="tag">'+n.o+'</span><span class="nd">'+n.d+'</span></div><h3>'+n.t+'</h3><p>'+n.s+'</p><a href="'+n.u+'" target="_blank" rel="noopener noreferrer">Ler em '+n.f+'</a></article>'}).join(''):'<p class="muted">Nenhuma notícia deste órgão por enquanto.</p>';
+  $('#nmore').hidden=nAll||list.length<=3;markExt($('#ng'));
+}
+chipGroup($('#nf'),function(b){nOrg=b.dataset.o;nAll=false;renderNews();say($$('#ng .ncard').length+' notícias')});
+$('#nmore').addEventListener('click',function(){nAll=true;renderNews()});
+renderNews();
+
+/* checklist simples */
+var CL=[
+ ['Hoje',[['Trocar a senha do e-mail e do banco','Use um e-mail novo, que só você conhece.'],['Falar com alguém de confiança','Ou ligue 188, de graça, a qualquer hora.'],['Guardar mensagens e prints','Não apague nada.']]],
+ ['Esta semana',[['Ir ao CRAS da sua cidade','Peça ajuda com o cadastro de benefícios.'],['Falar com um advogado gratuito','É a Defensoria Pública. Vá antes de assinar qualquer coisa.'],['Ver quais documentos faltam','Identidade, CPF e passaporte.']]],
+ ['Este mês',[['Marcar uma conversa com um psicólogo','Na aba Saúde.'],['Escolher um padrinho','Na aba Apadrinhamento.'],['Ver as suas dívidas','No Registrato e na Serasa. Nunca pague para "liberar" nada.']]]
+];
+(function(){
+  var box=$('#clbox'),html='',n=0;
+  CL.forEach(function(g){html+='<div class="stage"><h3>'+g[0]+'</h3>';g[1].forEach(function(it){n++;html+='<label class="cl"><input type="checkbox" data-cl><span><b>'+it[0]+'</b><small>'+it[1]+'</small></span></label>'});html+='</div>'});
+  box.innerHTML=html;
+  function upd(){var d=$$('[data-cl]:checked').length;$('#cltext').textContent=d+' de '+n;$('#clbar').style.width=(100*d/n)+'%'}
+  box.addEventListener('change',upd); upd();
+})();
+
+/* agendamento reutilizável */
+function chipGroup(el,onPick){el.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+  $$('.chip',el).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});if(onPick)onPick(b)})}
+function booking(o){
+  var picked=null;
+  function render(){
+    var items=o.data.filter(o.filter||function(){return true});
+    o.list.innerHTML=items.map(function(p){var i=o.data.indexOf(p);
+      return '<div class="card"><div class="meta"><span class="tag">'+p.tipo+'</span><span class="tag ok">'+p.freq+'</span><span class="tag ex">EXEMPLO</span></div><h2 class="h3">'+p.titulo+'</h2><p>'+p.desc+'</p><div class="slots">'+p.slots.map(function(s,j){
+        var id=i+'-'+j;return '<button class="slot" type="button" data-slot="'+id+'" data-label="'+p.titulo+' · '+s+'" aria-pressed="'+(picked===id?'true':'false')+'">'+s+'</button>'}).join('')+'</div></div>'}).join('')||'<p class="muted">Nada neste filtro por enquanto.</p>';
+  }
+  o.list.addEventListener('click',function(e){var b=e.target.closest('.slot');if(!b)return;picked=b.dataset.slot;$$('.slot',o.list).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var modo=$('.chip[aria-pressed="true"]',o.modo).textContent.toLowerCase();
+    o.ok.hidden=false;o.ok.innerHTML='<b>Horário reservado (simulação)</b><p>'+b.dataset.label+' · formato: '+modo+'. Você usa apelido e pode manter a câmera desligada. Este protótipo não reservou nada de verdade.</p>';
+    o.ok.scrollIntoView({block:'nearest'})});
+  return {render:render,reset:function(){picked=null;o.ok.hidden=true;render()}};
+}
+
+var SAUDE=[
+ {tipo:'Psicologia',freq:'Semanal',titulo:'Psicóloga voluntária, trauma e TEPT',desc:'Oito anos de clínica com estresse pós-traumático. Sessões de 50 minutos.',slots:['Seg 09/11 · 18:30','Qua 11/11 · 19:00','Sex 13/11 · 10:00']},
+ {tipo:'Psicologia',freq:'Semanal',titulo:'Psicólogo social, coação e cativeiro',desc:'Experiência com pessoas que saíram de situações de coação e exploração.',slots:['Ter 10/11 · 17:00','Qui 12/11 · 18:00']},
+ {tipo:'Psicologia',freq:'Triagem em 48 h',titulo:'Clínica-escola parceira',desc:'Uma triagem curta e depois a escolha do profissional que acompanha você.',slots:['Seg 09/11 · 09:00','Qua 11/11 · 14:00','Sex 13/11 · 16:00']},
+ {tipo:'Psiquiatria',freq:'Avaliação única',titulo:'Psiquiatra voluntária, avaliação inicial',desc:'Consulta de avaliação para sono, ansiedade e humor, com encaminhamento para o SUS quando preciso.',slots:['Ter 10/11 · 14:00','Qui 12/11 · 15:30']},
+ {tipo:'Assistência social',freq:'Sob demanda',titulo:'Assistente social voluntária',desc:'Ajuda a chegar ao CRAS e ao CREAS, ao Cadastro Único e aos benefícios a que você tem direito.',slots:['Seg 09/11 · 15:00','Qui 12/11 · 10:00']},
+ {tipo:'Grupo de apoio',freq:'Quinzenal',titulo:'Grupo "Voltar ao ritmo"',desc:'Roda de conversa entre sobreviventes, mediada por psicóloga. Só áudio, todos com apelido.',slots:['Sáb 14/11 · 11:00','Sáb 28/11 · 11:00']},
+ {tipo:'Grupo de apoio',freq:'Semanal',titulo:'Grupo de ansiedade e sono',desc:'Técnicas práticas para dormir melhor e lidar com o medo de ser encontrado.',slots:['Ter 10/11 · 20:30','Ter 17/11 · 20:30']}
+];
+var sTipo='',TIPOS=['','Psicologia','Psiquiatria','Assistência social','Grupo de apoio'];
+$('#s-tipos').innerHTML=TIPOS.map(function(t){return '<button class="chip" type="button" data-t="'+t+'" aria-pressed="'+(t===''?'true':'false')+'">'+(t||'Todos')+'</button>'}).join('');
+var sb=booking({data:SAUDE,list:$('#s-cards'),ok:$('#s-ok'),modo:$('#s-modo'),filter:function(p){return !sTipo||p.tipo===sTipo}});
+chipGroup($('#s-tipos'),function(b){sTipo=b.dataset.t;sb.reset();say($$('#s-cards .card').length+' opções')}); chipGroup($('#s-modo')); sb.render();
+$('#ae-form').addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;$('#ae-ok').hidden=false});
+$('#av-form').addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;$('#av-ok').hidden=false});
+
+var PAD=[
+ {tipo:'TI',freq:'Quinzenal',titulo:'Padrinho de desenvolvimento',desc:'Engenheiro de software sênior, 14 anos de mercado. Ajuda com portfólio, estudos e entrevista técnica.',slots:['Ter 10/11 · 20:00','Sáb 14/11 · 10:00']},
+ {tipo:'RH',freq:'Quinzenal',titulo:'Madrinha de RH',desc:'Recrutadora técnica, 9 anos. Ajuda com currículo, o texto sobre o intervalo e negociação de proposta.',slots:['Seg 09/11 · 19:30','Qui 12/11 · 12:30']},
+ {tipo:'Suporte',freq:'Quinzenal',titulo:'Padrinho de suporte e atendimento',desc:'Líder de suporte, 11 anos. Indica trilhas de atualização e simula entrevistas.',slots:['Qua 11/11 · 18:00','Sex 13/11 · 18:00']},
+ {tipo:'Marketing',freq:'Quinzenal',titulo:'Madrinha de marketing digital',desc:'Gerente de performance, 10 anos. Revisa portfólio de campanhas e ferramentas atuais.',slots:['Ter 10/11 · 12:00','Qui 12/11 · 19:00']}
+];
+var ab=booking({data:PAD,list:$('#a-cards'),ok:$('#a-ok'),modo:$('#a-modo')});
+chipGroup($('#a-modo')); ab.render();
+
+var EMP=[
+ ['Nuvem Aberta (fictícia)','Infraestrutura e suporte',['Mentoria','Vagas','Treino de entrevista'],'Programa de padrinhos com equipe de suporte. Vagas remotas e híbridas.'],
+ ['Trilha Digital (fictícia)','Desenvolvimento de software',['Mentoria','Vagas','Curso pago'],'Três meses de mentoria interna e bolsa para cursos de atualização.'],
+ ['Faro Mídia (fictícia)','Marketing de performance',['Vagas','Treino de entrevista'],'Simulação de entrevista com gestoras e vagas 100% remotas.'],
+ ['Ponte Software (fictícia)','Atendimento ao cliente',['Mentoria','Vagas'],'Início acompanhado por um colega mais experiente.'],
+ ['Cofre Digital (fictícia)','Segurança da informação',['Curso pago','Vagas'],'Trilha de certificação paga pela empresa para quem entra no programa.']
+];
+$('#a-emps').innerHTML=EMP.map(function(c,i){return '<div class="card"><div class="meta"><span class="tag ok">EMPRESA VERIFICADA</span><span class="tag ex">EXEMPLO</span></div><h2 class="h3">'+c[0]+'</h2><div class="meta"><span class="tag">'+c[1]+'</span></div><p>'+c[3]+'</p><div class="meta">'+c[2].map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div><button class="btn small" type="button" data-emp="'+i+'">Pedir apadrinhamento</button></div>'}).join('');
+
+
+var JOBS=[
+ ['Analista de suporte técnico N2','Nuvem Aberta (fictícia)','Remoto','Pleno','suporte','Atendimento a clientes corporativos, chamados e documentação. Sem plantão noturno.'],
+ ['Desenvolvedor(a) front-end','Trilha Digital (fictícia)','Híbrido','Júnior a pleno','dev','Interfaces em React e testes automatizados. Mentoria interna nos três primeiros meses.'],
+ ['Analista de marketing de performance','Faro Mídia (fictícia)','Remoto','Pleno','mkt','Campanhas pagas, métricas e relatórios. Ferramentas e treinamento fornecidos.'],
+ ['Analista de sucesso do cliente','Ponte Software (fictícia)','Remoto','Júnior','atend','Início de clientes novos e relacionamento por chat e e-mail.'],
+ ['Analista de segurança júnior','Cofre Digital (fictícia)','Remoto','Júnior','sec','Monitoramento e resposta a incidentes, com certificação paga pela empresa.'],
+ ['Analista de infraestrutura','Nuvem Aberta (fictícia)','Híbrido','Pleno','dev','Rotinas de servidores e automação. Dois dias presenciais por semana.']
+];
+var AREAS=[['','Todas'],['dev','Desenvolvimento / TI'],['suporte','Suporte'],['mkt','Marketing digital'],['atend','Atendimento'],['sec','Segurança']],fa='';
+$('#fa').innerHTML=AREAS.map(function(a){return '<button class="chip" type="button" data-a="'+a[0]+'" aria-pressed="'+(a[0]===''?'true':'false')+'">'+a[1]+'</button>'}).join('');
+function renderJobs(){
+  var m=$('#fm').value,list=JOBS.filter(function(j){return (!fa||j[4]===fa)&&(!m||j[2]===m)});
+  $('#jobs').innerHTML=list.length?list.map(function(j){var i=JOBS.indexOf(j);
+    return '<article class="card"><div class="meta"><span class="tag ok">EMPRESA VERIFICADA</span><span class="tag ex">EXEMPLO</span></div><h2 class="h3">'+j[0]+'</h2><div><b>'+j[1]+'</b></div><div class="meta"><span class="tag">'+j[2]+'</span><span class="tag">'+j[3]+'</span></div><p>'+j[5]+'</p><button class="btn small" type="button" data-job="'+i+'">Candidatar com perfil protegido</button></article>'}).join(''):'<p class="muted">Nenhuma vaga de exemplo com esses filtros.</p>';
+}
+function jf(){renderJobs();say($$('#jobs .card').length+' vagas')}
+chipGroup($('#fa'),function(b){fa=b.dataset.a;jf()}); $('#fm').addEventListener('change',jf); renderJobs();
+
+/* cursos */
+var CUR=[
+ ['Escola Virtual · Fundação Bradesco','Dezenas de cursos livres de informática, Excel, finanças e administração, com certificado de conclusão. Pede CPF e e-mail para criar a conta.',['suporte','atend'],['Gratuito','Português','Certificado'],'https://www.ev.org.br'],
+ ['Curso em Vídeo','Lógica de programação, Python, HTML e CSS em português, passo a passo e no seu ritmo.',['dev'],['Gratuito','Português'],'https://www.cursoemvideo.com'],
+ ['freeCodeCamp','Roteiros práticos de web, Python e dados, com projetos para montar um portfólio.',['dev'],['Gratuito','Inglês','Certificado'],'https://www.freecodecamp.org'],
+ ['Microsoft Learn','Trilhas sobre Azure, Windows, segurança e dados. Estudar é de graça; as provas de certificação são pagas.',['dev','suporte','sec'],['Gratuito','Português'],'https://learn.microsoft.com/pt-br/training/'],
+ ['AWS Skill Builder','Cursos de nuvem, como os fundamentos da AWS, para quem quer trabalhar com infraestrutura.',['dev','suporte'],['Parte gratuita','Inglês e português'],'https://skillbuilder.aws'],
+ ['Cisco Networking Academy','Autoestudo em redes e segurança cibernética, com laboratórios práticos.',['suporte','sec'],['Gratuito','Português'],'https://www.netacad.com'],
+ ['Fortinet Training Institute','Cursos introdutórios de segurança de rede e ameaças digitais, um bom começo na área.',['sec'],['Gratuito','Inglês'],'https://training.fortinet.com'],
+ ['TryHackMe','Laboratórios práticos de segurança, do básico ao intermediário, direto no navegador.',['sec'],['Parte gratuita','Inglês'],'https://tryhackme.com'],
+ ['Google Skillshop','Treinamentos oficiais de Google Ads e Google Analytics para marketing de performance.',['mkt'],['Gratuito','Português'],'https://skillshop.withgoogle.com'],
+ ['HubSpot Academy','Cursos de marketing digital, vendas e atendimento ao cliente.',['mkt','atend'],['Gratuito','Português e inglês','Certificado'],'https://academy.hubspot.com'],
+ ['Sebrae','Muitos cursos online sobre vendas, atendimento, marketing digital e finanças.',['atend','mkt'],['Gratuito','Português','Certificado'],'https://sebrae.com.br'],
+ ['Coursera','Certificados profissionais, como o de Suporte em TI do Google. Peça ajuda financeira para o certificado.',['suporte','dev','sec'],['Parte gratuita','Português e inglês'],'https://www.coursera.org'],
+ ['Duolingo','Inglês em lições curtas, de poucos minutos. Boa forma de retomar o hábito de estudar.',['ing'],['Gratuito','Português'],'https://www.duolingo.com']
+];
+var CAREAS=[['','Todos'],['dev','Desenvolvimento / TI'],['suporte','Suporte'],['mkt','Marketing digital'],['atend','Atendimento'],['sec','Segurança'],['ing','Inglês']],ca='';
+$('#cf').innerHTML=CAREAS.map(function(a){return '<button class="chip" type="button" data-a="'+a[0]+'" aria-pressed="'+(a[0]===''?'true':'false')+'">'+a[1]+'</button>'}).join('');
+function renderCursos(){
+  var list=CUR.filter(function(c){return !ca||c[2].indexOf(ca)>=0});
+  $('#cursos').innerHTML=list.map(function(c){return '<article class="card"><div class="meta">'+c[3].map(function(t){return '<span class="tag'+(t==='Gratuito'?' ok':'')+'">'+t+'</span>'}).join('')+'</div><h2 class="h3">'+c[0]+'</h2><p>'+c[1]+'</p><a class="btn small ghost" href="'+c[4]+'" target="_blank" rel="noopener noreferrer">Abrir o site</a></article>'}).join('');
+  markExt($('#cursos'));
+}
+chipGroup($('#cf'),function(b){ca=b.dataset.a;renderCursos();say($$('#cursos .card').length+' cursos')}); renderCursos();
+
+var lastFocus=null;
+function openProfile(btn,title,line,cta){lastFocus=btn;$('#mt').textContent=title;$('#mjob').textContent=line;$('#send').textContent=cta;$('#sent').hidden=true;$('#ov').hidden=false;$('#send').focus()}
+$('#jobs').addEventListener('click',function(e){var b=e.target.closest('[data-job]');if(!b)return;var j=JOBS[+b.dataset.job];openProfile(b,'Candidatura com perfil protegido',j[0]+' · '+j[1]+' · '+j[2],'Enviar perfil protegido')});
+$('#a-emps').addEventListener('click',function(e){var b=e.target.closest('[data-emp]');if(!b)return;var c=EMP[+b.dataset.emp];openProfile(b,'Pedido de apadrinhamento',c[0]+' · '+c[1],'Enviar pedido')});
+function closeModal(){if(!$('#ov').hidden){$('#ov').hidden=true;if(lastFocus)lastFocus.focus()}}
+$('#cancel').addEventListener('click',closeModal);
+$('#ov').addEventListener('click',function(e){if(e.target===this)closeModal()});
+$('#send').addEventListener('click',function(){$('#sent').hidden=false});
+
+$('#open-cad').addEventListener('click',function(){lastFocus=this;$('#cadok').hidden=true;$('#ov-cad').hidden=false;$('#apelido').focus()});
+$('#ov-cad').addEventListener('click',function(e){if(e.target===this)closeCad()});
+$('#cadform').addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;
+  $('#codigo').textContent='RC-'+Array.from(crypto.getRandomValues(new Uint8Array(4)),function(x){return (x%36).toString(36)}).join('').toUpperCase()+'-'+Math.floor(100+Math.random()*900);$('#cadok').hidden=false});
+
+var CV=[
+ ['Versão mínima','2024 a 2026 · Afastamento temporário da carreira por circunstâncias pessoais. Retomando atividades com cursos de atualização em [sua área].'],
+ ['Com um pouco mais de contexto','2024 a 2026 · Interrupção de carreira por situação pessoal de saúde e segurança, já superada. Em reinserção profissional com apoio de programa de mentoria.'],
+ ['Só para empresas parceiras do programa','2024 a 2026 · Vítima de tráfico de pessoas, hoje em reinserção. Esta informação só é exibida a recrutadores parceiros que você autorizar.']
+];
+$('#cv').innerHTML=CV.map(function(c,i){return '<div class="cvopt"><b>'+c[0]+'</b><q id="cvq'+i+'">'+c[1]+'</q><div><button class="btn small ghost" type="button" data-copy="'+i+'">Copiar texto</button> <span class="mono" id="cvm'+i+'" role="status"></span></div></div>'}).join('');
+$('#cv').addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var i=b.dataset.copy,t=CV[i][1],m=$('#cvm'+i);
+  function ok(){m.textContent='Copiado'}
+  function fb(){var r=document.createRange();r.selectNodeContents($('#cvq'+i));var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Texto selecionado, copie com Ctrl+C'}
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}});
+/* otimizações: fontes sem bloqueio, acessibilidade e modais */
+$$('link[data-font]').forEach(function(l){l.media='all'});
+function say(m){var l=$('#live');l.textContent='';setTimeout(function(){l.textContent=m},60)}
+function closeCad(){var o=$('#ov-cad');if(!o.hidden){o.hidden=true;if(lastFocus)lastFocus.focus()}}
+$('.skip').addEventListener('click',function(e){e.preventDefault();var m=$('main');m.tabIndex=-1;m.focus()});
+$$('.tab[data-group]').forEach(function(b){b.id='tab-'+b.dataset.panel;$('#'+b.dataset.panel).setAttribute('aria-labelledby',b.id)});
+['contatos','apadrinhamento','ajudar'].forEach(function(g){setSub(g,$('.tab[data-group="'+g+'"]').dataset.panel)});
+$('#uf').addEventListener('change',function(e){if(e.target.value)say('Contatos do estado exibidos')});
+document.addEventListener('keydown',function(e){
+  var t=e.target.closest&&e.target.closest('.tab[data-group]');
+  if(t){var d={ArrowRight:1,ArrowLeft:-1,Home:'h',End:'e'}[e.key];
+    if(d!==undefined){var l=$$('.tab[data-group="'+t.dataset.group+'"]'),n=d==='h'?l[0]:d==='e'?l[l.length-1]:l[(l.indexOf(t)+d+l.length)%l.length];e.preventDefault();n.focus();n.click()}}
+  if(e.key==='Tab'){var m=$('.overlay:not([hidden]) .modal');if(!m)return;
+    var f=$$('button,input,select,a[href]',m).filter(function(x){return !x.disabled&&x.offsetParent});if(!f.length)return;
+    var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+var wrap=$('.wrap');
+new MutationObserver(function(){wrap.inert=!$('#ov').hidden||!$('#ov-cad').hidden||!blank.hidden}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
+function markExt(r){$$('a[target="_blank"]:not([data-x])',r).forEach(function(a){a.dataset.x=1;a.insertAdjacentHTML('beforeend','<span class="sr"> (abre em nova aba)</span>')})}
+markExt();
+})();
+</script>
+
+</body></html>
